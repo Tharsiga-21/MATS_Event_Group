@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MATS Event Group | Premium Event Planning</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #16265a;
+      --sky: #93c5fd;
+      --bg: #f7f8fc;
+      --text: #16265a;
+      --muted: rgba(22, 38, 90, 0.7);
+      --white: #ffffff;
+      --sans: 'Inter', sans-serif;
+      --serif: 'Playfair Display', serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-family: var(--sans); color: var(--text); background: var(--bg); }
+    section { scroll-margin-top: 80px; padding: 100px 24px; max-width: 1200px; margin: 0 auto; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 14px 28px; font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.15em; text-decoration: none; border-radius: 0; transition: all 0.2s ease; cursor: pointer; border: 1px solid var(--navy); }
+    .btn-primary { background: var(--navy); color: var(--white); }
+    .btn-primary:hover { background: rgba(22, 38, 90, 0.9); }
+    .btn-outline { background: transparent; color: var(--navy); }
+    .btn-outline:hover { background: rgba(22, 38, 90, 0.05); }
+    
+    /* Header */
+    header { position: fixed; top: 0; left: 0; width: 100%; height: 80px; background: var(--bg); border-bottom: 1px solid rgba(22, 38, 90, 0.1); display: flex; align-items: center; padding: 0 24px; z-index: 1000; }
+    .header-wrap { width: 100%; max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { display: flex; align-items: center; gap: 16px; text-decoration: none; }
+    .logo-badge { width: 40px; height: 40px; }
+    .logo-text h1 { font-family: var(--serif); font-size: 1.15rem; font-weight: 700; color: var(--navy); line-height: 1; letter-spacing: 0.15em; text-transform: uppercase; }
+    .logo-text p { font-size: 0.6rem; font-weight: 700; text-transform: uppercase; color: var(--navy); opacity: 0.7; letter-spacing: 0.2em; margin-top: 2px; }
+    nav { display: flex; gap: 32px; }
+    .nav-link { text-decoration: none; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--navy); transition: color 0.2s; position: relative; }
+    .nav-link::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -4px; left: 0; background: var(--sky); transition: width 0.2s; }
+    .nav-link:hover { color: var(--sky); }
+    .nav-link:hover::after { width: 100%; }
+    .menu-btn { display: none; background: none; border: none; cursor: pointer; }
+    .menu-btn svg { width: 28px; height: 28px; stroke: var(--navy); fill: none; stroke-width: 2; }
+    
+    /* Mobile Menu */
+    .mobile-menu { position: fixed; top: 80px; left: 0; width: 100%; background: var(--white); border-bottom: 1px solid rgba(22, 38, 90, 0.08); padding: 24px; display: flex; flex-direction: column; gap: 16px; z-index: 999; transform: translateY(-150%); transition: transform 0.3s ease; }
+    .mobile-menu.active { transform: translateY(0); }
+    .mobile-link { text-decoration: none; font-size: 1rem; font-weight: 600; color: var(--navy); padding: 6px 0; }
+    
+    /* Hero */
+    .hero { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 48px; align-items: center; padding: 140px 24px 80px 24px; position: relative; }
+    .hero-card { background: var(--white); border: 1px solid rgba(22, 38, 90, 0.05); padding: 48px; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: center; min-height: 420px; border-radius: 2px; box-shadow: 0 4px 20px rgba(22, 38, 90, 0.01); }
+    .hero-deco { position: absolute; top: -40px; right: -40px; width: 160px; height: 160px; border-radius: 50%; background: rgba(147, 197, 253, 0.15); pointer-events: none; }
+    .hero-tagline { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.3em; margin-bottom: 16px; display: block; color: var(--sky); }
+    .hero-card h2 { font-family: var(--serif); font-size: 3.5rem; color: var(--navy); line-height: 1.15; margin-bottom: 24px; font-weight: 700; }
+    .hero-card h2 span { font-style: italic; font-weight: 400; }
+    .hero-card p { font-size: 0.85rem; color: rgba(22, 38, 90, 0.7); line-height: 1.7; margin-bottom: 32px; max-width: 520px; }
+    .hero-btns { display: flex; gap: 16px; }
+    .hero-visual { display: flex; justify-content: center; align-items: center; }
+    .hero-badge-svg { width: 220px; height: 220px; animation: float 6s ease-in-out infinite; }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+    /* Titles / Section Headers */
+    .sec-header { text-align: left; max-width: 100%; margin: 0 auto 50px auto; border-bottom: 1px solid rgba(22, 38, 90, 0.1); padding-bottom: 20px; display: flex; justify-content: space-between; align-items: flex-end; }
+    .sec-header-left { display: flex; flex-direction: column; }
+    .sec-tag { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--sky); letter-spacing: 0.2em; margin-bottom: 8px; display: block; }
+    .sec-title { font-family: var(--serif); font-size: 2.2rem; color: var(--navy); font-weight: 700; }
+    
+    /* Services */
+    .serv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+    .serv-card { background: var(--white); border: 1px solid rgba(22, 38, 90, 0.05); border-radius: 2px; padding: 36px; transition: all 0.3s ease; box-shadow: 0 2px 4px rgba(22, 38, 90, 0.01); }
+    .serv-card:hover { transform: translateY(-3px); border-color: rgba(22, 38, 90, 0.1); box-shadow: 0 12px 24px rgba(22, 38, 90, 0.03); }
+    .serv-card.highlight { background: rgba(147, 197, 253, 0.1); border-left: 4px solid var(--sky); }
+    .serv-icon { width: 44px; height: 44px; background: rgba(22, 38, 90, 0.03); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--navy); margin-bottom: 24px; }
+    .serv-icon svg { width: 22px; height: 22px; }
+    .serv-card h3 { font-family: var(--serif); font-size: 1.4rem; font-style: italic; color: var(--navy); margin-bottom: 12px; font-weight: 600; }
+    .serv-card p { font-size: 0.8rem; color: rgba(22, 38, 90, 0.7); line-height: 1.6; }
+
+    /* Gallery */
+    .gal-tabs { display: flex; gap: 16px; margin-bottom: 0; }
+    .gal-tab { background: none; border: none; padding: 4px 0; font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.2em; color: rgba(22, 38, 90, 0.5); cursor: pointer; transition: all 0.2s; position: relative; border-radius: 0; }
+    .gal-tab::after { content: ''; position: absolute; width: 0; height: 1px; bottom: -2px; left: 0; background: var(--navy); transition: width 0.2s; }
+    .gal-tab.active { color: var(--navy); }
+    .gal-tab.active::after { width: 100%; }
+    .gal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .gal-item { position: relative; border-radius: 0; overflow: hidden; aspect-ratio: 4/3; cursor: pointer; background: #e2e8f0; border: 1px solid rgba(22, 38, 90, 0.05); }
+    .gal-item img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(15%) contrast(98%); transition: transform 0.4s ease; }
+    .gal-item:hover img { transform: scale(1.03); }
+    .gal-overlay { position: absolute; inset: 0; background: rgba(22, 38, 90, 0.25); display: flex; flex-direction: column; justify-content: flex-end; padding: 24px; opacity: 0; transition: opacity 0.3s; }
+    .gal-item:hover .gal-overlay { opacity: 1; }
+    .gal-cat { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; color: var(--sky); letter-spacing: 0.15em; }
+    .gal-item-title { font-family: var(--serif); font-size: 1.15rem; color: var(--white); margin-top: 4px; font-weight: 600; text-shadow: 0 1px 4px rgba(22,38,90,0.4); }
+
+    /* About */
+    .about-section { background: var(--navy); color: var(--white); max-width: 100%; padding: 100px 40px; text-align: center; }
+    .about-wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; max-width: 800px; margin: 0 auto; gap: 32px; }
+    .about-badge { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .about-badge-svg { width: 80px; height: 80px; margin-bottom: 12px; }
+    .about-badge-text { font-family: var(--serif); font-size: 1.25rem; font-weight: 700; letter-spacing: 0.1em; color: var(--white); text-transform: uppercase; }
+    .about-badge-sub { font-size: 0.6rem; color: var(--sky); text-transform: uppercase; letter-spacing: 0.2em; margin-top: 4px; }
+    .about-content { display: flex; flex-direction: column; gap: 16px; align-items: center; }
+    .about-content span { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--sky); letter-spacing: 0.2em; }
+    .about-content h2 { font-family: var(--serif); font-size: 2.2rem; font-weight: 700; }
+    .about-content p { font-size: 1rem; font-weight: 400; line-height: 1.8; color: rgba(255, 255, 255, 0.8); font-style: italic; max-width: 680px; }
+
+    /* Contact */
+    .con-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 60px; }
+    .con-info { display: flex; flex-direction: column; gap: 32px; }
+    .con-info h3 { font-family: var(--serif); font-size: 1.8rem; color: var(--navy); font-weight: 700; }
+    .con-info p { font-size: 0.85rem; color: rgba(22, 38, 90, 0.7); line-height: 1.6; }
+    .con-list { display: flex; flex-direction: column; gap: 24px; }
+    .con-item { display: flex; gap: 16px; align-items: flex-start; }
+    .con-icon { width: 36px; height: 36px; background: rgba(22, 38, 90, 0.03); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--navy); flex-shrink: 0; }
+    .con-icon svg { width: 16px; height: 16px; }
+    .con-details p { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; color: rgba(22, 38, 90, 0.5); margin-bottom: 2px; letter-spacing: 0.1em; }
+    .con-details a, .con-details span { font-size: 0.95rem; font-weight: 700; color: var(--navy); text-decoration: none; }
+    .con-details a:hover { color: var(--sky); }
+    
+    .form-card { background: var(--white); border: 1px solid rgba(22, 38, 90, 0.05); border-radius: 0; padding: 40px; box-shadow: 0 1px 3px rgba(22, 38, 90, 0.01); }
+    .form { display: flex; flex-direction: column; gap: 16px; }
+    .form-grp { display: flex; flex-direction: column; gap: 6px; }
+    .form-grp label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--navy); }
+    .form-grp input, .form-grp select, .form-grp textarea { padding: 12px 14px; background: var(--bg); border: none; font-family: var(--sans); font-size: 0.8rem; color: var(--navy); outline: none; transition: all 0.2s; border-radius: 0; }
+    .form-grp input:focus, .form-grp select:focus, .form-grp textarea:focus { background: var(--white); outline: 1px solid var(--sky); }
+
+    /* Footer */
+    footer { background: var(--white); border-top: 1px solid rgba(22, 38, 90, 0.05); padding: 40px 24px; }
+    .foot-wrap { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px; }
+    .foot-links { display: flex; gap: 24px; }
+    .foot-link { text-decoration: none; font-size: 0.7rem; color: var(--navy); font-weight: 700; text-transform: uppercase; tracking: 0.15em; display: flex; align-items: center; gap: 6px; }
+    .foot-link:hover { color: var(--sky); }
+    .foot-bottom { display: flex; justify-content: space-between; width: 100%; border-top: 1px solid rgba(22, 38, 90, 0.05); padding-top: 24px; font-size: 0.65rem; font-weight: 700; text-transform: uppercase; tracking: 0.15em; color: rgba(22, 38, 90, 0.6); }
+
+    /* Lightbox */
+    .lightbox { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.95); display: none; justify-content: center; align-items: center; z-index: 2000; opacity: 0; transition: opacity 0.2s ease; }
+    .lightbox.active { display: flex; opacity: 1; }
+    .lightbox-content { position: relative; max-width: 80%; max-height: 80%; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .lightbox-img { max-width: 100%; max-height: 75vh; object-fit: contain; border-radius: 2px; }
+    .lightbox-cap { color: var(--white); font-family: var(--serif); font-size: 1.1rem; }
+    .lightbox-close { position: absolute; top: -36px; right: 0; background: none; border: none; color: var(--white); font-size: 1.8rem; cursor: pointer; }
+
+    @media (max-width: 768px) {
+      section { padding: 60px 20px; }
+      header { padding: 0 20px; }
+      nav { display: none; }
+      .menu-btn { display: block; }
+      .hero { grid-template-columns: 1fr; text-align: center; gap: 32px; padding-top: 120px; }
+      .hero-card { padding: 32px 24px; }
+      .hero-text h2 { font-size: 2.2rem; }
+      .hero-btns { justify-content: center; }
+      .hero-badge-svg { width: 160px; height: 160px; }
+      .sec-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+      .gal-tabs { flex-wrap: wrap; }
+      .con-grid { grid-template-columns: 1fr; gap: 40px; }
+      .about-wrap { flex-direction: column; text-align: center; gap: 30px; }
+      .foot-wrap { flex-direction: column; text-align: center; }
+      .foot-links { flex-direction: column; align-items: center; gap: 12px; }
+      .foot-bottom { flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-wrap">
+      <a href="#" class="logo" id="logo-header">
+        <svg class="logo-badge" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="46" fill="#16265a"/>
+          <path d="M50 22 L54 27 L50 32 L46 27 Z" fill="#93c5fd"/>
+          <text x="50" y="68" fill="#ffffff" font-family="'Playfair Display', serif" font-weight="700" font-size="34" text-anchor="middle">M</text>
+        </svg>
+        <div class="logo-text">
+          <h1>MATS</h1>
+          <p>Event Group</p>
+        </div>
+      </a>
+      <nav>
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#gallery" class="nav-link">Gallery</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+      <button class="menu-btn" id="menu-btn" aria-label="Toggle navigation">
+        <svg viewBox="0 0 24 24" stroke="currentColor"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#services" class="mobile-link">Services</a>
+    <a href="#gallery" class="mobile-link">Gallery</a>
+    <a href="#about" class="mobile-link">About</a>
+    <a href="#contact" class="mobile-link">Contact</a>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="hero-card">
+      <div class="hero-deco"></div>
+      <span class="hero-tagline">Crafting Memories</span>
+      <h2>Planning Weddings, Corporate Events & Birthdays with <span>intention.</span></h2>
+      <p>A professional, highly personal, and meticulously detail-oriented event planning service. We turn your visual dreams and milestones into seamless, unforgettable celebrations.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn btn-primary">Start planning</a>
+        <a href="#services" class="btn btn-outline">View services</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <svg class="hero-badge-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="46" fill="#16265a"/>
+        <path d="M50 22 L54 27 L50 32 L46 27 Z" fill="#93c5fd"/>
+        <text x="50" y="68" fill="#ffffff" font-family="'Playfair Display', serif" font-weight="700" font-size="34" text-anchor="middle">M</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services">
+    <div class="sec-header">
+      <div class="sec-header-left">
+        <span class="sec-tag">Our Expertise</span>
+        <h2 class="sec-title">Bespoke Event Services</h2>
+      </div>
+    </div>
+    <div class="serv-grid">
+      <!-- Weddings -->
+      <div class="serv-card highlight">
+        <div class="serv-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="12" r="5"/><circle cx="16" cy="12" r="5"/></svg>
+        </div>
+        <h3>Weddings</h3>
+        <p>Creating your perfect, timeless celebration of love. We oversee timelines, vendor communication, and exquisite styling so you can cherish every moment completely.</p>
+      </div>
+      <!-- Corporate Events -->
+      <div class="serv-card">
+        <div class="serv-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <h3>Corporate Events</h3>
+        <p>Flawless organization for high-impact brand launches, annual seminars, and executive retreats. We maintain strict corporate standards with seamless operational control.</p>
+      </div>
+      <!-- Birthday Celebrations -->
+      <div class="serv-card">
+        <div class="serv-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="9" width="16" height="12" rx="2"/><path d="M12 9V4a2 2 0 1 0-4 0v5"/><path d="M16 9V5a2 2 0 1 0-4 0v4"/></svg>
+        </div>
+        <h3>Birthday Celebrations</h3>
+        <p>Curating spectacular birthday soirées and bespoke themed parties. We elevate the festive atmosphere with custom decor setups, premium dining, and endless fun.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section id="gallery">
+    <div class="sec-header">
+      <div class="sec-header-left">
+        <span class="sec-tag">Portfolio</span>
+        <h2 class="sec-title">Moments We Curated</h2>
+      </div>
+      <div class="gal-tabs">
+        <button class="gal-tab active" data-filter="all">All</button>
+        <button class="gal-tab" data-filter="weddings">Weddings</button>
+        <button class="gal-tab" data-filter="birthdays">Birthdays</button>
+      </div>
+    </div>
+    <div class="gal-grid">
+      <div class="gal-item" data-category="weddings">
+        <img src="images/wedding-01.jpg" alt="Elegant Wedding Table Setting" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80';" referrerPolicy="no-referrer">
+        <div class="gal-overlay">
+          <span class="gal-cat">Weddings</span>
+          <h4 class="gal-item-title">Elegance in Bloom</h4>
+        </div>
+      </div>
+      <div class="gal-item" data-category="weddings">
+        <img src="images/wedding-02.jpg" alt="Warm Reception Chandelier Decor" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=80';" referrerPolicy="no-referrer">
+        <div class="gal-overlay">
+          <span class="gal-cat">Weddings</span>
+          <h4 class="gal-item-title">Whimsical Romance</h4>
+        </div>
+      </div>
+      <div class="gal-item" data-category="weddings">
+        <img src="images/wedding-03.jpg" alt="Delicate Wooden Arch Outdoor" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=800&q=80';" referrerPolicy="no-referrer">
+        <div class="gal-overlay">
+          <span class="gal-cat">Weddings</span>
+          <h4 class="gal-item-title">Rustic Serenade</h4>
+        </div>
+      </div>
+      <div class="gal-item" data-category="birthdays">
+        <img src="images/birthday-01.jpg" alt="Vibrant Balloons Party Decoration" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=800&q=80';" referrerPolicy="no-referrer">
+        <div class="gal-overlay">
+          <span class="gal-cat">Birthdays</span>
+          <h4 class="gal-item-title">Chic Celebrations</h4>
+        </div>
+      </div>
+      <div class="gal-item" data-category="birthdays">
+        <img src="images/birthday-02.jpg" alt="Three-Tier Luxury Cake" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=800&q=80';" referrerPolicy="no-referrer">
+        <div class="gal-overlay">
+          <span class="gal-cat">Birthdays</span>
+          <h4 class="gal-item-title">Golden Jubilee</h4>
+        </div>
+      </div>
+      <div class="gal-item" data-category="birthdays">
+        <img src="images/birthday-03.jpg" alt="Modern Celebration Dinnerware Table" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=800&q=80';" referrerPolicy="no-referrer">
+        <div class="gal-overlay">
+          <span class="gal-cat">Birthdays</span>
+          <h4 class="gal-item-title">Intimate Soirée</h4>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <div style="background: var(--navy); width: 100%;">
+    <section id="about" class="about-section">
+      <div class="about-wrap">
+        <div class="about-badge">
+          <svg class="about-badge-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="46" stroke="#93c5fd" stroke-width="1.5" fill="#16265a"/>
+            <path d="M50 22 L54 27 L50 32 L46 27 Z" fill="#93c5fd"/>
+            <text x="50" y="68" fill="#ffffff" font-family="'Playfair Display', serif" font-weight="700" font-size="34" text-anchor="middle">M</text>
+          </svg>
+          <p class="about-badge-text">MATS</p>
+          <p class="about-badge-sub">Event Group</p>
+        </div>
+        <div class="about-content">
+          <span class="about-tagline">Our Story</span>
+          <h2>A Philosophy of Intentional Event Design</h2>
+          <p>At MATS Event Group, we believe that life's most significant milestones deserve to be celebrated with elegance and pristine focus. Founded with a commitment to meticulous design and deep personal touch, we handle every scale of planning with utmost care. From the initial conceptual outline to vendor management and day-of execution, we are dedicated to making your celebration stress-free and profoundly memorable.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <div class="sec-header">
+      <div class="sec-header-left">
+        <span class="sec-tag">Get in Touch</span>
+        <h2 class="sec-title">Let's Plan Your Next Event</h2>
+      </div>
+    </div>
+    <div class="con-grid">
+      <div class="con-info">
+        <h3>Contact Details</h3>
+        <p>Ready to bring your milestone celebration to life? Reach out to us directly or fill out the inquiry form. We look forward to designing with you.</p>
+        <div class="con-list">
+          <div class="con-item">
+            <div class="con-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div class="con-details">
+              <p>Email Us</p>
+              <a href="mailto:matseventgroup@gmail.com">matseventgroup@gmail.com</a>
+            </div>
+          </div>
+          <div class="con-item">
+            <div class="con-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div class="con-details">
+              <p>Call Us</p>
+              <a href="tel:+917200595488">+91 72005 95488</a>
+            </div>
+          </div>
+          <div class="con-item">
+            <div class="con-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </div>
+            <div class="con-details">
+              <p>Instagram</p>
+              <a href="https://instagram.com/mats_event_group" target="_blank" rel="noopener noreferrer">@mats_event_group</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="form-card">
+        <form class="form" id="contact-form">
+          <div class="form-grp">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" required placeholder="John Doe">
+          </div>
+          <div class="form-grp">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" required placeholder="john@example.com">
+          </div>
+          <div class="form-grp">
+            <label for="event-type">Event Type</label>
+            <select id="event-type" required>
+              <option value="" disabled selected>Select an event type</option>
+              <option value="Weddings">Wedding</option>
+              <option value="Corporate Events">Corporate Event</option>
+              <option value="Birthday Celebrations">Birthday Celebration</option>
+            </select>
+          </div>
+          <div class="form-grp">
+            <label for="message">Your Message</label>
+            <textarea id="message" required placeholder="Tell us about your event..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 8px;">Send Inquiry</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="foot-wrap">
+      <div class="footer-logo">
+        <svg class="footer-logo-badge" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="46" fill="#16265a"/>
+          <path d="M50 22 L54 27 L50 32 L46 27 Z" fill="#93c5fd"/>
+          <text x="50" y="68" fill="#ffffff" font-family="'Playfair Display', serif" font-weight="700" font-size="34" text-anchor="middle">M</text>
+        </svg>
+      </div>
+      <div class="foot-links">
+        <a href="mailto:matseventgroup@gmail.com" class="foot-link">matseventgroup@gmail.com</a>
+        <a href="tel:+917200595488" class="foot-link">+91 72005 95488</a>
+        <a href="https://instagram.com/mats_event_group" target="_blank" rel="noopener noreferrer" class="foot-link">@mats_event_group</a>
+      </div>
+      <div class="foot-divider"></div>
+      <div class="foot-bottom">
+        <p>&copy; 2026 MATS Event Group. All rights reserved.</p>
+        <p>Crafted with Professional Precision</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-content">
+      <button class="lightbox-close" id="lightbox-close" aria-label="Close lightbox">&times;</button>
+      <img src="" alt="" class="lightbox-img" id="lightbox-img" referrerPolicy="no-referrer">
+      <p class="lightbox-cap" id="lightbox-cap"></p>
+    </div>
+  </div>
+
+  <script>
+    // Mobile navigation toggle
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('active');
+    });
+
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('active');
+      });
+    });
+
+    // Gallery Category Filter Logic
+    const filterButtons = document.querySelectorAll('.gal-tab');
+    const galleryItems = document.querySelectorAll('.gal-item');
+
+    filterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        filterButtons.forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+        
+        const filterValue = button.getAttribute('data-filter');
+        
+        galleryItems.forEach(item => {
+          if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+            item.style.display = 'block';
+          } else {
+            item.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Lightbox Logic
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCap = document.getElementById('lightbox-cap');
+    const lightboxClose = document.getElementById('lightbox-close');
+
+    galleryItems.forEach(item => {
+      item.addEventListener('click', () => {
+        const img = item.querySelector('img');
+        const title = item.querySelector('.gal-item-title').textContent;
+        
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightboxCap.textContent = title;
+        
+        lightbox.style.display = 'flex';
+        setTimeout(() => lightbox.classList.add('active'), 10);
+      });
+    });
+
+    lightboxClose.addEventListener('click', () => {
+      lightbox.classList.remove('active');
+      setTimeout(() => lightbox.style.display = 'none', 200);
+    });
+
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) {
+        lightbox.classList.remove('active');
+        setTimeout(() => lightbox.style.display = 'none', 200);
+      }
+    });
+
+    // Form Submission Logic
+    const form = document.getElementById('contact-form');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const eventType = document.getElementById('event-type').value;
+      
+      alert(`Thank you, ${name}! Your inquiry for ${eventType} has been received. MATS Event Group will contact you shortly at ${email}.`);
+      form.reset();
+    });
+  </script>
+</body>
+</html>

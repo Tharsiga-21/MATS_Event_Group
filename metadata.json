@@ -1,0 +1,6 @@
+{
+  "name": "MATS Event Group",
+  "description": "Premium, professional, and detail-oriented event planning services for Weddings, Corporate Events, and Birthday Celebrations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
